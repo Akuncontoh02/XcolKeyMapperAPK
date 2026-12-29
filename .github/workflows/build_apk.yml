@@ -15,7 +15,9 @@ jobs:
 
       - name: Unzip APK Project & Fix Kotlin Singleton Call
         run: |
-          unzip -o XcolKeyMapper_APK_Project_v2.zip
+          ZIP_FILE=$(ls -t *.zip | head -n1)
+          echo "Using zip: $ZIP_FILE"
+          unzip -o "$ZIP_FILE"
           sed -i 's/GodotKeyMapperBridge\.INSTANCE\./GodotKeyMapperBridge./g' \
             XcolKeyMapper_APK_Project/app/src/main/java/com/xcol/keymapper/MainActivity.kt \
             XcolKeyMapper_APK_Project/app/src/main/java/com/xcol/keymapper/service/OverlayService.kt
